@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Singh Tax & Accounting Service — Westland, MI</title>
+    <meta name="description" content="Explore comprehensive Tax Preparation & Planning, Bookkeeping & Payroll, Accounts Management & Advisory, and Business Formation services in Westland, Michigan.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0f172a',
+                            navyLight: '#1e293b',
+                            blue: '#1e3a8a',
+                            amber: '#d97706',
+                            amberHover: '#b45309',
+                            slate: '#f8fafc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth mobile drawer animation */
+        #mobile-menu {
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 680px;
+            opacity: 1;
+        }
+        /* Desktop dropdown hover/focus helper */
+        .dropdown-group:hover .dropdown-menu,
+        .dropdown-group:focus-within .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        /* Page view fade transition */
+        .service-view {
+            display: none;
+            animation: viewFadeIn 0.35s ease-out;
+        }
+        .service-view.active {
+            display: block;
+        }
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Accordion chevron rotation */
+        .faq-item[data-open="true"] .faq-chevron {
+            transform: rotate(180deg);
+        }
+        .faq-item[data-open="true"] .faq-answer {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-brand-slate text-slate-800 font-sans antialiased flex flex-col min-h-screen selection:bg-brand-amber selection:text-white">
+
+    <!-- 1. TOP IRS FILING DEADLINE / ADVISORY NOTICE BAR -->
+    <div class="bg-brand-navy text-slate-200 text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-2">
+                <span class="inline-flex h-2 w-2 rounded-full bg-brand-amber animate-pulse"></span>
+                <span class="font-medium text-white">Upcoming IRS &amp; Michigan Filing Support</span>
+                <span class="hidden md:inline text-slate-500">|</span>
+                <span class="hidden md:inline text-slate-300">Individual (1040), Corporate (1120/1120S) &amp; Quarterly Estimates</span>
+            </div>
+            <a href="#consult-cta" onclick="scrollToConsultation(event)" class="text-brand-amber hover:text-amber-400 font-semibold inline-flex items-center gap-1 transition">
+                <span>Reserve Your Tax &amp; Advisory Appointment</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- 2. STICKY NAVIGATION HEADER WITH SERVICES DROPDOWN -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Logo -->
+                <a href="index.html" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-navy to-brand-blue flex items-center justify-center text-white font-display font-extrabold text-xl shadow-md group-hover:shadow-lg transition">
+                        S
+                    </div>
+                    <div>
+                        <span class="block font-display font-bold text-xl text-brand-navy tracking-tight leading-none">
+                            Singh Tax
+                        </span>
+                        <span class="block text-[11px] font-semibold uppercase tracking-widest text-slate-500 mt-1">
+                            &amp; Accounting Service
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
+                    <a href="index.html" class="text-sm font-medium text-slate-600 hover:text-brand-blue transition py-2">
+                        Home
+                    </a>
+                    <a href="about-us.html" class="text-sm font-medium text-slate-600 hover:text-brand-blue transition py-2">
+                        About Us
+                    </a>
+
+                    <!-- Services Dropdown Menu -->
+                    <div class="relative dropdown-group py-2">
+                        <button type="button" onclick="switchView('services')" aria-haspopup="true" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue border-b-2 border-brand-amber pb-1 focus:outline-none">
+                            <span>Services</span>
+                            <svg class="w-4 h-4 text-brand-amber transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Panel -->
+                        <div class="dropdown-menu opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 top-full pt-2 w-80 z-50">
+                            <div class="bg-white rounded-2xl shadow-xl border border-slate-200/90 p-2.5 space-y-1">
+                                <a href="#services" onclick="switchView('services'); return false;" data-nav-view="services" class="nav-sub-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition group">
+                                    <div class="w-8 h-8 rounded-lg bg-brand-navy text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
+                                    </div>
+                                    <div>
+                                        <span class="block text-sm font-bold text-brand-navy group-hover:text-brand-blue">All Services Overview</span>
+                                        <span class="block text-xs text-slate-500">Full suite of tax &amp; accounting solutions</span>
+                                    </div>
+                                </a>
+                                <div class="border-t border-slate-100 my-1"></div>
+                                <a href="#tax-preparation" onclick="switchView('tax-preparation'); return false;" data-nav-view="tax-preparation" class="nav-sub-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition group">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>
+                                    </div>
+                                    <div>
+                                        <span class="block text-sm font-semibold text-brand-navy group-hover:text-brand-blue">Tax Preparation &amp; Planning</span>
+                                        <span class="block text-xs text-slate-500">1040, MI-1040, 1120S, 1065 &amp; IRS support</span>
+                                    </div>
+                                </a>
+                                <a href="#bookkeeping-payroll" onclick="switchView('bookkeeping-payroll'); return false;" data-nav-view="bookkeeping-payroll" class="nav-sub-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition group">
+                                    <div class="w-8 h-8 rounded-lg bg-amber-50 text-brand-amber flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" /></svg>
+                                    </div>
+                                    <div>
+                                        <span class="block text-sm font-semibold text-brand-navy group-hover:text-brand-blue">Bookkeeping &amp; Payroll Services</span>
+                                        <span class="block text-xs text-slate-500">QuickBooks, reconciliations, W-2 &amp; 1099</span>
+                                    </div>
+                                </a>
+                                <a href="#accounts-management" onclick="switchView('accounts-management'); return false;" data-nav-view="accounts-management" class="nav-sub-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition group">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" /></svg>
+                                    </div>
+                                    <div>
+                                        <span class="block text-sm font-semibold text-brand-navy group-hover:text-brand-blue">Accounts Management &amp; Advisory</span>
+                                        <span class="block text-xs text-slate-500">AP/AR oversight, cash flow &amp; KPIs</span>
+                                    </div>
+                                </a>
+                                <a href="#business-formation" onclick="switchView('business-formation'); return false;" data-nav-view="business-formation" class="nav-sub-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition group">
+                                    <div class="w-8 h-8 rounded-lg bg-amber-50 text-brand-amber flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21" /></svg>
+                                    </div>
+                                    <div>
+                                        <span class="block text-sm font-semibold text-brand-navy group-hover:text-brand-blue">Business Formation &amp; Incorporation</span>
+                                        <span class="block text-xs text-slate-500">Michigan LARA LLC/Corp, EIN &amp; Form 2553</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="index.html#contact" class="text-sm font-medium text-slate-600 hover:text-brand-blue transition py-2">
+                        Contact
+                    </a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <a href="tel:7345550192" class="text-sm font-semibold text-slate-700 hover:text-brand-navy hidden xl:inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-brand-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                        </svg>
+                        <span>(734) 555-0192</span>
+                    </a>
+                    <a href="#consult-cta" onclick="scrollToConsultation(event)" class="bg-brand-amber hover:bg-brand-amberHover text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:shadow transition transform hover:-translate-y-0.5">
+                        Book Consultation
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" class="p-2.5 rounded-lg text-slate-700 hover:text-brand-navy hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                        <span class="sr-only">Open main menu</span>
+                        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="lg:hidden bg-white border-t border-slate-100 px-4">
+            <div class="py-4 space-y-1">
+                <a href="index.html" class="block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue">
+                    Home
+                </a>
+                <a href="about-us.html" class="block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue">
+                    About Us
+                </a>
+                
+                <!-- Mobile Services Sub-Links -->
+                <div class="pt-1 pb-2">
+                    <a href="#services" onclick="switchView('services'); closeMobileMenu(); return false;" class="block px-3.5 py-2.5 rounded-lg text-base font-bold text-brand-blue bg-blue-50/70">
+                        Services Overview
+                    </a>
+                    <div class="pl-4 mt-1.5 space-y-1 border-l-2 border-brand-amber/60 ml-3.5">
+                        <a href="#tax-preparation" onclick="switchView('tax-preparation'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-navy hover:bg-slate-50">
+                            Tax Preparation &amp; Planning
+                        </a>
+                        <a href="#bookkeeping-payroll" onclick="switchView('bookkeeping-payroll'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-navy hover:bg-slate-50">
+                            Bookkeeping &amp; Payroll Services
+                        </a>
+                        <a href="#accounts-management" onclick="switchView('accounts-management'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-navy hover:bg-slate-50">
+                            Accounts Management &amp; Advisory
+                        </a>
+                        <a href="#business-formation" onclick="switchView('business-formation'); closeMobileMenu(); return false;" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-navy hover:bg-slate-50">
+                            Business Formation &amp; Incorporation
+                        </a>
+                    </div>
+                </div>
+
+                <a href="index.html#contact" class="block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue">
+                    Contact
+                </a>
+                <div class="pt-3 mt-2 border-t border-slate-100">
+                    <a href="#consult-cta" onclick="scrollToConsultation(event); closeMobileMenu();" class="block w-full text-center bg-brand-amber hover:bg-brand-amberHover text-white font-semibold py-3 rounded-lg shadow-sm">
+                        Book Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT CONTAINER (SWITCHES BETWEEN OVERVIEW & 4 SUB-PAGES)      -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow">
+
+        <!-- ================================================================= -->
+        <!-- VIEW 0: MAIN SERVICES OVERVIEW PAGE (#services)                   -->
+        <!-- ================================================================= -->
+        <div id="view-services" class="service-view active">
+            
+            <!-- Hero Section -->
+            <section class="relative bg-brand-navy overflow-hidden py-20 lg:py-28">
+                <div class="absolute inset-0 opacity-[0.07]" aria-hidden="true">
+                    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern id="grid-services" width="48" height="48" patternUnits="userSpaceOnUse">
+                                <path d="M 48 0 L 0 0 0 48" fill="none" stroke="white" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid-services)" />
+                    </svg>
+                </div>
+                <div class="absolute -top-24 right-0 w-96 h-96 bg-brand-blue/30 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <nav aria-label="Breadcrumb" class="mb-6">
+                        <ol class="flex items-center space-x-2 text-xs sm:text-sm text-slate-400">
+                            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                            <li><span class="text-slate-600">/</span></li>
+                            <li class="text-brand-amber font-semibold">Services</li>
+                        </ol>
+                    </nav>
+
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/90 border border-blue-800/70 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                            Westland &amp; Metro Detroit Financial Practice
+                        </span>
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15] mb-6">
+                            Comprehensive Tax, Accounting &amp; <span class="text-brand-amber">Advisory Services</span>
+                        </h1>
+                        <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-2xl mb-8">
+                            From accurate individual and corporate tax preparation to year-round bookkeeping, payroll, accounts management, and Michigan entity incorporation—explore tailored financial solutions built for peace of mind.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#consult-cta" onclick="scrollToConsultation(event)" class="bg-brand-amber hover:bg-brand-amberHover text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition text-center">
+                                Schedule a Free Consultation
+                            </a>
+                            <a href="#service-cards-grid" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-7 py-3.5 rounded-xl transition text-center">
+                                Browse Service Practice Areas
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive 4-Card Service Grid -->
+            <section id="service-cards-grid" class="py-16 lg:py-24 bg-brand-slate">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <p class="text-brand-amber font-bold text-xs uppercase tracking-widest mb-2">Core Practice Areas</p>
+                        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-navy tracking-tight">
+                            Specialized Services for Every Financial Stage
+                        </h2>
+                        <p class="mt-4 text-slate-600 text-base">
+                            Select any practice area below to inspect detailed deliverables, compliance checklists, and consultation options.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        
+                        <!-- Card 1: Tax Preparation & Planning -->
+                        <article class="bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-blue/40 transition duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4 mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                                        </svg>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                                        Individuals &amp; Businesses
+                                    </span>
+                                </div>
+
+                                <h3 class="font-display text-2xl font-bold text-brand-navy mb-3">
+                                    Tax Preparation &amp; Planning
+                                </h3>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                                    Meticulous preparation and electronic filing of federal and State of Michigan tax returns, backed by proactive multi-year deduction optimization and calm IRS representation.
+                                </p>
+
+                                <div class="mb-6">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Key Deliverables</p>
+                                    <ul class="space-y-2.5 text-sm text-slate-700">
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>Federal &amp; Michigan Individual Returns (Form 1040 &amp; MI-1040)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>Corporate, S-Corp &amp; Partnership Returns (1120, 1120S, 1065, Schedule C)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>Quarterly Estimated Tax Projections &amp; IRS Notice Representation</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <span class="text-xs text-slate-500 font-medium">Ideal for: Families, W-2/1099 earners, LLCs &amp; Corporations</span>
+                                <a href="#tax-preparation" onclick="switchView('tax-preparation'); return false;" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-blue text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex-shrink-0">
+                                    <span>Explore Service Details</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 2: Bookkeeping & Payroll Services -->
+                        <article class="bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-blue/40 transition duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4 mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-amber-50 text-brand-amber flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                                        </svg>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                                        Small Businesses &amp; Employers
+                                    </span>
+                                </div>
+
+                                <h3 class="font-display text-2xl font-bold text-brand-navy mb-3">
+                                    Bookkeeping &amp; Payroll Services
+                                </h3>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                                    Consistent monthly ledger reconciliation, cloud QuickBooks setup, and compliant full-service payroll processing so your records stay audit-ready every single month.
+                                </p>
+
+                                <div class="mb-6">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Key Deliverables</p>
+                                    <ul class="space-y-2.5 text-sm text-slate-700">
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>Monthly Bank &amp; Credit Card Reconciliations + QuickBooks Setup</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>Full-Service Payroll Runs, Direct Deposit &amp; Form 940/941 Tax Filings</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>Michigan Sales &amp; Use Tax Filings plus Year-End W-2 &amp; 1099 Issuance</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <span class="text-xs text-slate-500 font-medium">Ideal for: Retailers, medical offices, contractors &amp; SMBs</span>
+                                <a href="#bookkeeping-payroll" onclick="switchView('bookkeeping-payroll'); return false;" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-blue text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex-shrink-0">
+                                    <span>Explore Service Details</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 3: Accounts Management & Advisory -->
+                        <article class="bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-blue/40 transition duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4 mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                                        </svg>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                                        Growing Businesses
+                                    </span>
+                                </div>
+
+                                <h3 class="font-display text-2xl font-bold text-brand-navy mb-3">
+                                    Accounts Management &amp; Advisory
+                                </h3>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                                    Structured oversight of your accounts payable and receivable, cash flow forecasting, and fractional controller insights to help you scale profitably with confidence.
+                                </p>
+
+                                <div class="mb-6">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Key Deliverables</p>
+                                    <ul class="space-y-2.5 text-sm text-slate-700">
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>Accounts Payable (AP) &amp; Accounts Receivable (AR) Aging Control</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>13-Week Cash Flow Forecasting, Budgeting &amp; Margin Analysis</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>Fractional Controller Oversight &amp; Quarterly KPI Health Reviews</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <span class="text-xs text-slate-500 font-medium">Ideal for: Established firms needing CFO/Controller clarity</span>
+                                <a href="#accounts-management" onclick="switchView('accounts-management'); return false;" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-blue text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex-shrink-0">
+                                    <span>Explore Service Details</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 4: Business Formation & Incorporation -->
+                        <article class="bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-blue/40 transition duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4 mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-amber-50 text-brand-amber flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21" />
+                                        </svg>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                                        Startups &amp; Entrepreneurs
+                                    </span>
+                                </div>
+
+                                <h3 class="font-display text-2xl font-bold text-brand-navy mb-3">
+                                    Business Formation &amp; Incorporation
+                                </h3>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                                    Launch your Michigan business on a rock-solid tax and legal foundation—from entity selection and LARA filings to EIN registration, S-Corp elections, and chart-of-accounts setup.
+                                </p>
+
+                                <div class="mb-6">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Key Deliverables</p>
+                                    <ul class="space-y-2.5 text-sm text-slate-700">
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>Tax-Driven Entity Comparison (LLC, S-Corp, C-Corp, Partnership)</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>Michigan LARA Articles of Organization / Incorporation &amp; Federal EIN</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                            <span>IRS Form 2553 S-Corp Election &amp; Initial Accounting System Setup</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <span class="text-xs text-slate-500 font-medium">Ideal for: New founders, sole proprietors &amp; restructurings</span>
+                                <a href="#business-formation" onclick="switchView('business-formation'); return false;" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-blue text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex-shrink-0">
+                                    <span>Explore Service Details</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </a>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- How Our Process Works (3-Step Horizontal Timeline) -->
+            <section class="py-16 lg:py-24 bg-white border-t border-slate-200/70">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <p class="text-brand-amber font-bold text-xs uppercase tracking-widest mb-2">Clear &amp; Structured Workflow</p>
+                        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-navy tracking-tight">
+                            How Our Process Works
+                        </h2>
+                        <p class="mt-4 text-slate-600 text-base">
+                            Whether you visit our Westland office or collaborate through our encrypted digital portal, our three-step workflow eliminates guesswork.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                        <!-- Connecting line on desktop -->
+                        <div class="hidden md:block absolute top-10 left-1/6 right-1/6 h-0.5 bg-slate-200 z-0" aria-hidden="true"></div>
+
+                        <!-- Step 1 -->
+                        <div class="relative z-10 bg-brand-slate rounded-2xl p-8 border border-slate-200/90 text-center">
+                            <div class="w-12 h-12 rounded-full bg-brand-navy text-amber-400 font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-5 shadow-md ring-4 ring-white">
+                                1
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-brand-navy mb-3">
+                                Discovery &amp; Document Review
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                We start with a dedicated consultation to review prior returns, current ledgers, and business goals—giving you a clear checklist and upfront scope.
+                            </p>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative z-10 bg-brand-slate rounded-2xl p-8 border border-slate-200/90 text-center">
+                            <div class="w-12 h-12 rounded-full bg-brand-blue text-white font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-5 shadow-md ring-4 ring-white">
+                                2
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-brand-navy mb-3">
+                                Strategic Preparation &amp; Filing
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Our advisors reconcile every figure, apply all eligible federal and Michigan deductions, and walk you through your return or financial statements line by line.
+                            </p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative z-10 bg-brand-slate rounded-2xl p-8 border border-slate-200/90 text-center">
+                            <div class="w-12 h-12 rounded-full bg-brand-amber text-white font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-5 shadow-md ring-4 ring-white">
+                                3
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-brand-navy mb-3">
+                                Year-Round Advisory &amp; Support
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                After e-filing or monthly close, we remain your ongoing partner for quarterly tax estimates, payroll compliance, and any IRS or State of Michigan notices.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 1: TAX PREPARATION & PLANNING (#tax-preparation)             -->
+        <!-- ================================================================= -->
+        <div id="view-tax-preparation" class="service-view">
+            <!-- Sub-Page Hero -->
+            <section class="relative bg-brand-navy overflow-hidden py-16 lg:py-22">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <nav aria-label="Breadcrumb" class="mb-5">
+                        <ol class="flex flex-wrap items-center space-x-2 text-xs sm:text-sm text-slate-400">
+                            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                            <li><span class="text-slate-600">/</span></li>
+                            <li><a href="#services" onclick="switchView('services'); return false;" class="hover:text-white transition">Services</a></li>
+                            <li><span class="text-slate-600">/</span></li>
+                            <li class="text-brand-amber font-semibold">Tax Preparation &amp; Planning</li>
+                        </ol>
+                    </nav>
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/90 border border-blue-800/70 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-4">
+                            Federal &amp; State of Michigan Tax Practice
+                        </span>
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+                            Tax Preparation &amp; <span class="text-brand-amber">Proactive Planning</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-7">
+                            Accurate, stress-free individual and business tax filings engineered to maximize legal deductions, minimize audit exposure, and eliminate April surprises.
+                        </p>
+                        <a href="#consult-cta" onclick="scrollToConsultation(event, 'Tax Preparation & Planning')" class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
+                            <span>Schedule a Free Consultation</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sub-Page Body with Sticky Left Sidebar -->
+            <section class="py-14 lg:py-20 bg-brand-slate">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                        
+                        <!-- Left Sticky Sidebar -->
+                        <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">All Services</p>
+                                <nav class="space-y-1.5" aria-label="Service Sub-Navigation">
+                                    <a href="#services" onclick="switchView('services'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Services Overview</span>
+                                        <span class="text-xs text-slate-400">&larr;</span>
+                                    </a>
+                                    <a href="#tax-preparation" onclick="switchView('tax-preparation'); return false;" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold bg-brand-navy text-white shadow-sm">
+                                        <span>Tax Preparation &amp; Planning</span>
+                                        <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
+                                    </a>
+                                    <a href="#bookkeeping-payroll" onclick="switchView('bookkeeping-payroll'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Bookkeeping &amp; Payroll</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                    <a href="#accounts-management" onclick="switchView('accounts-management'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Accounts Management</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                    <a href="#business-formation" onclick="switchView('business-formation'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Business Formation</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                </nav>
+                            </div>
+
+                            <!-- Direct Westland Office Card -->
+                            <div class="bg-brand-navy rounded-2xl p-6 text-white shadow-md">
+                                <p class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">Need Urgent IRS Help?</p>
+                                <h3 class="font-display text-lg font-bold mb-2">Speak With a Westland Advisor</h3>
+                                <p class="text-slate-300 text-xs leading-relaxed mb-4">
+                                    Received an IRS CP2000 notice or behind on prior-year returns? We provide calm, structured resolution support.
+                                </p>
+                                <a href="tel:7345550192" class="inline-flex items-center gap-2 text-sm font-bold text-amber-400 hover:text-amber-300">
+                                    <span>Call (734) 555-0192</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        </aside>
+
+                        <!-- Main Content Area -->
+                        <div class="lg:col-span-8 space-y-10">
+                            
+                            <!-- Overview & Key Deliverables -->
+                            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-sm">
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-navy mb-4">
+                                    Precision Filings Backed by Year-Round Tax Strategy
+                                </h2>
+                                <p class="text-slate-600 leading-relaxed mb-6">
+                                    Tax rules evolve every year—impacting everything from child tax credits and retirement contributions to Section 179 equipment depreciation and Michigan pass-through entity taxes. At Singh Tax &amp; Accounting Service, we don't just enter numbers into software; we review your entire financial picture to uncover legitimate tax savings and ensure full compliance.
+                                </p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+                                    <div>
+                                        <h3 class="font-display font-bold text-brand-navy text-base mb-3">Individual &amp; Family Filings</h3>
+                                        <ul class="space-y-2.5 text-sm text-slate-700">
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Federal Form 1040 &amp; State of Michigan MI-1040</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Self-Employed &amp; Gig Economy (Schedule C &amp; SE)</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Rental Real Estate (Schedule E) &amp; Capital Gains (Schedule D)</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Multi-State Returns &amp; Amended Returns (1040-X)</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <h3 class="font-display font-bold text-brand-navy text-base mb-3">Business &amp; Corporate Filings</h3>
+                                        <ul class="space-y-2.5 text-sm text-slate-700">
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>S-Corporation Returns (Form 1120S &amp; Schedule K-1)</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>C-Corporation (Form 1120) &amp; Multi-Member LLC / Partnership (1065)</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Michigan Corporate Income Tax (CIT) &amp; Flow-Through Entity Tax</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>IRS Notice Response, Audit Representation &amp; Payment Plans</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Document Checklist -->
+                            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-sm">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                                    <div>
+                                        <span class="text-brand-amber font-bold text-xs uppercase tracking-widest">Interactive Preparation Tool</span>
+                                        <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-navy mt-1">
+                                            What to Bring: Tax Appointment Checklist
+                                        </h3>
+                                    </div>
+                                    <span id="tax-checklist-count" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-50 text-brand-blue">
+                                        0 of 6 checked
+                                    </span>
+                                </div>
+                                <p class="text-sm text-slate-600 mb-5">
+                                    Click items below as you gather your records before visiting our Westland office or uploading securely:
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="tax-checklist-items">
+                                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition bg-brand-slate/50">
+                                        <input type="checkbox" onchange="updateChecklistCount()" class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
+                                        <span class="text-sm text-slate-700"><strong>Prior Year Tax Returns</strong> (Federal &amp; Michigan returns from last year)</span>
+                                    </label>
+                                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition bg-brand-slate/50">
+                                        <input type="checkbox" onchange="updateChecklistCount()" class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
+                                        <span class="text-sm text-slate-700"><strong>Income Statements</strong> (W-2s, 1099-NEC, 1099-INT/DIV, 1099-R, SSA-1099)</span>
+                                    </label>
+                                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition bg-brand-slate/50">
+                                        <input type="checkbox" onchange="updateChecklistCount()" class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
+                                        <span class="text-sm text-slate-700"><strong>Deduction &amp; Credit Records</strong> (1098 Mortgage Interest, Property Taxes, 1098-T)</span>
+                                    </label>
+                                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition bg-brand-slate/50">
+                                        <input type="checkbox" onchange="updateChecklistCount()" class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
+                                        <span class="text-sm text-slate-700"><strong>Retirement &amp; Health Forms</strong> (5498 IRA/HSA contributions, Form 1095-A)</span>
+                                    </label>
+                                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition bg-brand-slate/50">
+                                        <input type="checkbox" onchange="updateChecklistCount()" class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
+                                        <span class="text-sm text-slate-700"><strong>Business P&amp;L / Expense Log</strong> (If self-employed, LLC, or S-Corp owner)</span>
+                                    </label>
+                                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-brand-blue/50 cursor-pointer transition bg-brand-slate/50">
+                                        <input type="checkbox" onchange="updateChecklistCount()" class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
+                                        <span class="text-sm text-slate-700"><strong>Photo ID &amp; Direct Deposit Info</strong> (Driver's license + routing/account numbers)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Accordion -->
+                            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-sm">
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-navy mb-5">
+                                    Frequently Asked Tax Questions
+                                </h3>
+                                <div class="divide-y divide-slate-200">
+                                    <div class="faq-item py-4" data-open="true">
+                                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-semibold text-brand-navy hover:text-brand-blue transition">
+                                            <span>Do I need to visit the Westland office in person to file my taxes?</span>
+                                            <svg class="faq-chevron w-5 h-5 text-brand-amber transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                        </button>
+                                        <div class="faq-answer mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                            No. While we welcome in-person appointments at our Westland office, we also offer fully remote preparation via encrypted document upload, phone or video review, and secure electronic e-signature.
+                                        </div>
+                                    </div>
+                                    <div class="faq-item py-4" data-open="false">
+                                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-semibold text-brand-navy hover:text-brand-blue transition">
+                                            <span>Can you help if I missed a prior year's tax deadline or received an IRS letter?</span>
+                                            <svg class="faq-chevron w-5 h-5 text-brand-amber transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                        </button>
+                                        <div class="faq-answer hidden mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                            Yes. We regularly prepare unfiled prior-year federal and Michigan returns, file Form 4868 extensions, and assist clients in responding accurately to IRS and Michigan Department of Treasury correspondence.
+                                        </div>
+                                    </div>
+                                    <div class="faq-item py-4" data-open="false">
+                                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-semibold text-brand-navy hover:text-brand-blue transition">
+                                            <span>When should a small business owner schedule a mid-year tax planning session?</span>
+                                            <svg class="faq-chevron w-5 h-5 text-brand-amber transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                        </button>
+                                        <div class="faq-answer hidden mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                            We recommend reviewing profit projections between July and November so there is still ample time before December 31 to adjust quarterly estimated payments, optimize S-Corp reasonable compensation, or time capital equipment purchases.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 2: BOOKKEEPING & PAYROLL SERVICES (#bookkeeping-payroll)     -->
+        <!-- ================================================================= -->
+        <div id="view-bookkeeping-payroll" class="service-view">
+            <!-- Sub-Page Hero -->
+            <section class="relative bg-brand-navy overflow-hidden py-16 lg:py-22">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <nav aria-label="Breadcrumb" class="mb-5">
+                        <ol class="flex flex-wrap items-center space-x-2 text-xs sm:text-sm text-slate-400">
+                            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                            <li><span class="text-slate-600">/</span></li>
+                            <li><a href="#services" onclick="switchView('services'); return false;" class="hover:text-white transition">Services</a></li>
+                            <li><span class="text-slate-600">/</span></li>
+                            <li class="text-brand-amber font-semibold">Bookkeeping &amp; Payroll Services</li>
+                        </ol>
+                    </nav>
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/90 border border-blue-800/70 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-4">
+                            Clean Ledgers &amp; Compliant Payroll
+                        </span>
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+                            Bookkeeping &amp; <span class="text-brand-amber">Payroll Services</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-7">
+                            Eliminate shoebox receipts and payroll tax headaches. We keep your QuickBooks reconciled, your employees paid on time, and your Michigan sales and payroll filings 100% compliant.
+                        </p>
+                        <a href="#consult-cta" onclick="scrollToConsultation(event, 'Bookkeeping & Payroll Services')" class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
+                            <span>Schedule a Free Consultation</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sub-Page Body with Sticky Left Sidebar -->
+            <section class="py-14 lg:py-20 bg-brand-slate">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                        
+                        <!-- Left Sticky Sidebar -->
+                        <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">All Services</p>
+                                <nav class="space-y-1.5" aria-label="Service Sub-Navigation">
+                                    <a href="#services" onclick="switchView('services'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Services Overview</span>
+                                        <span class="text-xs text-slate-400">&larr;</span>
+                                    </a>
+                                    <a href="#tax-preparation" onclick="switchView('tax-preparation'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Tax Preparation &amp; Planning</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                    <a href="#bookkeeping-payroll" onclick="switchView('bookkeeping-payroll'); return false;" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold bg-brand-navy text-white shadow-sm">
+                                        <span>Bookkeeping &amp; Payroll</span>
+                                        <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
+                                    </a>
+                                    <a href="#accounts-management" onclick="switchView('accounts-management'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Accounts Management</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                    <a href="#business-formation" onclick="switchView('business-formation'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Business Formation</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                </nav>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+                                <span class="text-brand-amber font-bold text-xs uppercase tracking-widest">Ideal Client Profile</span>
+                                <h3 class="font-display text-lg font-bold text-brand-navy mt-1 mb-2">Built for Busy Local Owners</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Ideal for Westland retail shops, restaurants, medical/dental practices, logistics operators, and contractors with 1 to 50+ employees who want accurate monthly books without hiring full-time in-house accounting staff.
+                                </p>
+                            </div>
+                        </aside>
+
+                        <!-- Main Content Area -->
+                        <div class="lg:col-span-8 space-y-10">
+                            
+                            <!-- Overview & Two-Column Scope -->
+                            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-sm">
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-navy mb-4">
+                                    Audit-Ready Monthly Books &amp; Seamless Payroll
+                                </h2>
+                                <p class="text-slate-600 leading-relaxed mb-6">
+                                    Clean bookkeeping is the backbone of every profitable business and smooth tax filing. When your general ledger is reconciled every month, you always know your true net profit—and you never overpay taxes due to missed business expenses. Paired with our full-service payroll management, your compliance deadlines stay effortlessly on schedule.
+                                </p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+                                    <div>
+                                        <h3 class="font-display font-bold text-brand-navy text-base mb-3">Monthly &amp; Quarterly Bookkeeping</h3>
+                                        <ul class="space-y-2.5 text-sm text-slate-700">
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Monthly Bank, Credit Card &amp; Merchant Account Reconciliations</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>QuickBooks Online &amp; Desktop Setup, Migration &amp; Catch-Up Cleanup</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Monthly Financial Statement Package (P&amp;L, Balance Sheet, Cash Flow)</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Michigan Sales, Use &amp; Withholding Tax Return Filings</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <h3 class="font-display font-bold text-brand-navy text-base mb-3">Full-Service Payroll Processing</h3>
+                                        <ul class="space-y-2.5 text-sm text-slate-700">
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Weekly, Bi-Weekly, Semi-Monthly &amp; Monthly Direct Deposit Runs</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Federal Form 941 / 940 &amp; Michigan UIA Unemployment Filings</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>S-Corp Owner-Employee Reasonable Salary Payroll Setup</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Year-End Employee W-2 &amp; Independent Contractor 1099-NEC Filings</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Monthly Financial Reporting Package Breakdown -->
+                            <div class="bg-brand-navy rounded-2xl p-7 sm:p-9 text-white shadow-md">
+                                <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">What You Receive Every Month</span>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold mt-1 mb-5">
+                                    Executive Financial Statement Package
+                                </h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                                        <p class="font-display font-bold text-amber-400 text-base mb-1">Profit &amp; Loss (P&amp;L)</p>
+                                        <p class="text-xs text-slate-300 leading-relaxed">Clear breakdown of revenue, cost of goods sold, operating expenses, and net profit margins.</p>
+                                    </div>
+                                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                                        <p class="font-display font-bold text-amber-400 text-base mb-1">Balance Sheet</p>
+                                        <p class="text-xs text-slate-300 leading-relaxed">Accurate snapshot of cash balances, receivables, equipment assets, loans, and owner equity.</p>
+                                    </div>
+                                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                                        <p class="font-display font-bold text-amber-400 text-base mb-1">Cash Flow Statement</p>
+                                        <p class="text-xs text-slate-300 leading-relaxed">Visibility into operating, investing, and financing cash movements so liquidity stays strong.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Accordion -->
+                            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-sm">
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-navy mb-5">
+                                    Bookkeeping &amp; Payroll FAQs
+                                </h3>
+                                <div class="divide-y divide-slate-200">
+                                    <div class="faq-item py-4" data-open="true">
+                                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-semibold text-brand-navy hover:text-brand-blue transition">
+                                            <span>My bookkeeping is several months behind. Can you do a catch-up cleanup?</span>
+                                            <svg class="faq-chevron w-5 h-5 text-brand-amber transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                        </button>
+                                        <div class="faq-answer mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                            Absolutely. We perform historical ledger cleanups and bank reconciliations to bring past months or years up to date quickly, preparing accurate financial statements for tax filing or bank financing.
+                                        </div>
+                                    </div>
+                                    <div class="faq-item py-4" data-open="false">
+                                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-semibold text-brand-navy hover:text-brand-blue transition">
+                                            <span>Do you handle Michigan local city payroll withholding taxes as well?</span>
+                                            <svg class="faq-chevron w-5 h-5 text-brand-amber transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                        </button>
+                                        <div class="faq-answer hidden mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                            Yes. In addition to federal and State of Michigan withholding, we configure and remit local municipal income tax withholdings (such as Detroit and other Michigan taxing cities) when applicable to your employees.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 3: ACCOUNTS MANAGEMENT & ADVISORY (#accounts-management)     -->
+        <!-- ================================================================= -->
+        <div id="view-accounts-management" class="service-view">
+            <!-- Sub-Page Hero -->
+            <section class="relative bg-brand-navy overflow-hidden py-16 lg:py-22">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <nav aria-label="Breadcrumb" class="mb-5">
+                        <ol class="flex flex-wrap items-center space-x-2 text-xs sm:text-sm text-slate-400">
+                            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                            <li><span class="text-slate-600">/</span></li>
+                            <li><a href="#services" onclick="switchView('services'); return false;" class="hover:text-white transition">Services</a></li>
+                            <li><span class="text-slate-600">/</span></li>
+                            <li class="text-brand-amber font-semibold">Accounts Management &amp; Advisory</li>
+                        </ol>
+                    </nav>
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/90 border border-blue-800/70 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-4">
+                            Cash Flow Control &amp; Fractional Controller Support
+                        </span>
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+                            Accounts Management &amp; <span class="text-brand-amber">Financial Advisory</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-7">
+                            Gain executive-level clarity over accounts payable, accounts receivable, working capital, and key performance indicators—without the overhead of a full-time controller.
+                        </p>
+                        <a href="#consult-cta" onclick="scrollToConsultation(event, 'Accounts Management & Advisory')" class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
+                            <span>Schedule a Free Consultation</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sub-Page Body with Sticky Left Sidebar -->
+            <section class="py-14 lg:py-20 bg-brand-slate">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                        
+                        <!-- Left Sticky Sidebar -->
+                        <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">All Services</p>
+                                <nav class="space-y-1.5" aria-label="Service Sub-Navigation">
+                                    <a href="#services" onclick="switchView('services'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Services Overview</span>
+                                        <span class="text-xs text-slate-400">&larr;</span>
+                                    </a>
+                                    <a href="#tax-preparation" onclick="switchView('tax-preparation'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Tax Preparation &amp; Planning</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                    <a href="#bookkeeping-payroll" onclick="switchView('bookkeeping-payroll'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Bookkeeping &amp; Payroll</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                    <a href="#accounts-management" onclick="switchView('accounts-management'); return false;" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold bg-brand-navy text-white shadow-sm">
+                                        <span>Accounts Management</span>
+                                        <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
+                                    </a>
+                                    <a href="#business-formation" onclick="switchView('business-formation'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Business Formation</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                </nav>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+                                <span class="text-brand-amber font-bold text-xs uppercase tracking-widest">Ideal Client Profile</span>
+                                <h3 class="font-display text-lg font-bold text-brand-navy mt-1 mb-2">Growing Operations</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Designed for established businesses managing recurring vendor bills, client invoicing cycles, inventory costs, or bank credit lines that require disciplined cash-flow oversight.
+                                </p>
+                            </div>
+                        </aside>
+
+                        <!-- Main Content Area -->
+                        <div class="lg:col-span-8 space-y-10">
+                            
+                            <!-- Overview & Key Deliverables -->
+                            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-sm">
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-navy mb-4">
+                                    Turn Financial Data Into Confident Business Decisions
+                                </h2>
+                                <p class="text-slate-600 leading-relaxed mb-6">
+                                    Many profitable companies experience cash crunches simply because receivables age uncollected or vendor payments aren't aligned with inflows. Our Accounts Management &amp; Advisory practice puts structured controls around your receivables, payables, budgets, and KPIs so you can operate with predictability.
+                                </p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+                                    <div>
+                                        <h3 class="font-display font-bold text-brand-navy text-base mb-3">Accounts Payable &amp; Receivable</h3>
+                                        <ul class="space-y-2.5 text-sm text-slate-700">
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Customer Invoicing Schedules &amp; AR Aging Follow-Up</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Vendor Bill Verification, Approval Workflows &amp; AP Scheduling</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Vendor W-9 Collection &amp; Compliance Readiness</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <h3 class="font-display font-bold text-brand-navy text-base mb-3">Advisory &amp; Controller Oversight</h3>
+                                        <ul class="space-y-2.5 text-sm text-slate-700">
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Rolling 13-Week Cash Flow Forecasting &amp; Runway Modeling</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Annual Operating Budgets vs. Actual Variance Tracking</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>KPI Dashboards &amp; Lender-Ready Financial Packages</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3-Pillar Advisory Impact Cards -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+                                    <p class="text-brand-amber font-display font-extrabold text-2xl mb-1">Faster AR</p>
+                                    <p class="font-bold text-brand-navy text-sm mb-2">Accelerated Collections</p>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Consistent billing cadence and aging reviews shorten Days Sales Outstanding (DSO) and boost cash on hand.</p>
+                                </div>
+                                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+                                    <p class="text-brand-blue font-display font-extrabold text-2xl mb-1">Clear KPIs</p>
+                                    <p class="font-bold text-brand-navy text-sm mb-2">Margin Visibility</p>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Track gross margin by service line, labor ratios, and overhead trends before small leaks erode profits.</p>
+                                </div>
+                                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+                                    <p class="text-brand-amber font-display font-extrabold text-2xl mb-1">Bank-Ready</p>
+                                    <p class="font-bold text-brand-navy text-sm mb-2">Financing Confidence</p>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Clean, controller-reviewed statements strengthen SBA loan, equipment financing, and line-of-credit applications.</p>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Accordion -->
+                            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-sm">
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-navy mb-5">
+                                    Accounts Management &amp; Advisory FAQs
+                                </h3>
+                                <div class="divide-y divide-slate-200">
+                                    <div class="faq-item py-4" data-open="true">
+                                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-semibold text-brand-navy hover:text-brand-blue transition">
+                                            <span>How is Accounts Management different from standard monthly bookkeeping?</span>
+                                            <svg class="faq-chevron w-5 h-5 text-brand-amber transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                        </button>
+                                        <div class="faq-answer mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                            Standard bookkeeping records and reconciles historical transactions after they occur. Accounts Management &amp; Advisory actively manages ongoing customer invoicing, vendor payables, forward-looking cash flow forecasts, and KPI strategy sessions.
+                                        </div>
+                                    </div>
+                                    <div class="faq-item py-4" data-open="false">
+                                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-semibold text-brand-navy hover:text-brand-blue transition">
+                                            <span>Can we start with bookkeeping and add fractional advisory as we grow?</span>
+                                            <svg class="faq-chevron w-5 h-5 text-brand-amber transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                        </button>
+                                        <div class="faq-answer hidden mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                            Yes. Our engagement tiers are modular so you can scale smoothly from monthly bookkeeping and payroll into quarterly or monthly controller advisory reviews whenever your business complexity increases.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- VIEW 4: BUSINESS FORMATION & INCORPORATION (#business-formation)  -->
+        <!-- ================================================================= -->
+        <div id="view-business-formation" class="service-view">
+            <!-- Sub-Page Hero -->
+            <section class="relative bg-brand-navy overflow-hidden py-16 lg:py-22">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <nav aria-label="Breadcrumb" class="mb-5">
+                        <ol class="flex flex-wrap items-center space-x-2 text-xs sm:text-sm text-slate-400">
+                            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                            <li><span class="text-slate-600">/</span></li>
+                            <li><a href="#services" onclick="switchView('services'); return false;" class="hover:text-white transition">Services</a></li>
+                            <li><span class="text-slate-600">/</span></li>
+                            <li class="text-brand-amber font-semibold">Business Formation &amp; Incorporation</li>
+                        </ol>
+                    </nav>
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/90 border border-blue-800/70 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-4">
+                            Michigan Entity Launch &amp; Tax Structuring
+                        </span>
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+                            Business Formation &amp; <span class="text-brand-amber">Incorporation</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-7">
+                            Start your Michigan venture on the right tax structure from day one. We guide you through LLC vs. S-Corp selection, Michigan LARA filings, Federal EIN registration, and initial accounting setup.
+                        </p>
+                        <a href="#consult-cta" onclick="scrollToConsultation(event, 'Business Formation & Incorporation')" class="inline-flex items-center gap-2 bg-brand-amber hover:bg-brand-amberHover text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
+                            <span>Schedule a Free Consultation</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sub-Page Body with Sticky Left Sidebar -->
+            <section class="py-14 lg:py-20 bg-brand-slate">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                        
+                        <!-- Left Sticky Sidebar -->
+                        <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">All Services</p>
+                                <nav class="space-y-1.5" aria-label="Service Sub-Navigation">
+                                    <a href="#services" onclick="switchView('services'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Services Overview</span>
+                                        <span class="text-xs text-slate-400">&larr;</span>
+                                    </a>
+                                    <a href="#tax-preparation" onclick="switchView('tax-preparation'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Tax Preparation &amp; Planning</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                    <a href="#bookkeeping-payroll" onclick="switchView('bookkeeping-payroll'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Bookkeeping &amp; Payroll</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                    <a href="#accounts-management" onclick="switchView('accounts-management'); return false;" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-navy transition">
+                                        <span>Accounts Management</span>
+                                        <span class="text-xs text-slate-400">&rarr;</span>
+                                    </a>
+                                    <a href="#business-formation" onclick="switchView('business-formation'); return false;" class="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold bg-brand-navy text-white shadow-sm">
+                                        <span>Business Formation</span>
+                                        <span class="w-2 h-2 rounded-full bg-brand-amber"></span>
+                                    </a>
+                                </nav>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+                                <span class="text-brand-amber font-bold text-xs uppercase tracking-widest">Ideal Client Profile</span>
+                                <h3 class="font-display text-lg font-bold text-brand-navy mt-1 mb-2">Founders &amp; Growing Sole Props</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Ideal for first-time Michigan entrepreneurs launching a new company, independent contractors formalizing an LLC, or profitable LLCs electing S-Corp tax treatment to reduce self-employment taxes.
+                                </p>
+                            </div>
+                        </aside>
+
+                        <!-- Main Content Area -->
+                        <div class="lg:col-span-8 space-y-10">
+                            
+                            <!-- Overview & Key Deliverables -->
+                            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-sm">
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-navy mb-4">
+                                    Choose the Right Entity Structure Before You File
+                                </h2>
+                                <p class="text-slate-600 leading-relaxed mb-6">
+                                    Online filing portals file paperwork without analyzing how your entity choice affects self-employment taxes, payroll rules, or multi-owner distributions. At Singh Tax &amp; Accounting Service, we evaluate your projected revenue and ownership structure first—then handle every federal and State of Michigan registration step cleanly.
+                                </p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+                                    <div>
+                                        <h3 class="font-display font-bold text-brand-navy text-base mb-3">State &amp; Federal Registrations</h3>
+                                        <ul class="space-y-2.5 text-sm text-slate-700">
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Michigan LARA Articles of Organization (LLC) or Incorporation</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>IRS Federal Employer Identification Number (EIN / Form SS-4)</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Michigan Treasury Online (MTO) Sales &amp; Employer Tax Registration</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <h3 class="font-display font-bold text-brand-navy text-base mb-3">Tax Elections &amp; Launch Setup</h3>
+                                        <ul class="space-y-2.5 text-sm text-slate-700">
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>IRS Form 2553 S-Corporation Election &amp; Reasonable Salary Guidance</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Custom Chart of Accounts &amp; Business Bank Account Readiness</span>
+                                            </li>
+                                            <li class="flex items-start gap-2.5">
+                                                <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                                <span>Annual Michigan LARA Statement &amp; Compliance Calendar</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Entity Structure Comparison Table -->
+                            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-sm">
+                                <span class="text-brand-amber font-bold text-xs uppercase tracking-widest">Side-by-Side Comparison</span>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-navy mt-1 mb-5">
+                                    Michigan Business Entity Structure Guide
+                                </h3>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left border-collapse text-sm">
+                                        <thead>
+                                            <tr class="bg-brand-navy text-white">
+                                                <th class="py-3.5 px-4 rounded-tl-xl font-display font-bold">Entity Type</th>
+                                                <th class="py-3.5 px-4 font-display font-bold">Tax Treatment</th>
+                                                <th class="py-3.5 px-4 font-display font-bold">Owner Payroll</th>
+                                                <th class="py-3.5 px-4 rounded-tr-xl font-display font-bold">Best Fit For</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-200">
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="py-3.5 px-4 font-bold text-brand-navy">Single-Member LLC</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Pass-through (Schedule C); net profit subject to SE tax</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Owner draws (no W-2)</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Early-stage solo founders &amp; consultants</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50 bg-amber-50/30">
+                                                <td class="py-3.5 px-4 font-bold text-brand-navy">S-Corporation (or LLC taxed as S-Corp)</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Pass-through (Form 1120S); distributions avoid SE tax</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Required reasonable W-2 salary</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Profitable owner-operators saving on FICA/SE tax</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="py-3.5 px-4 font-bold text-brand-navy">Multi-Member LLC / Partnership</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Pass-through (Form 1065 &amp; K-1s); flexible profit splits</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Guaranteed payments / draws</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Co-founders, family ventures &amp; real estate groups</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50">
+                                                <td class="py-3.5 px-4 font-bold text-brand-navy">C-Corporation</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Separate corporate tax return (Form 1120 &amp; MI CIT)</td>
+                                                <td class="py-3.5 px-4 text-slate-600">W-2 wages for working officers</td>
+                                                <td class="py-3.5 px-4 text-slate-600">Venture-backed startups &amp; multi-class shareholders</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Accordion -->
+                            <div class="bg-white rounded-2xl p-7 sm:p-9 border border-slate-200/90 shadow-sm">
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-navy mb-5">
+                                    Business Formation FAQs
+                                </h3>
+                                <div class="divide-y divide-slate-200">
+                                    <div class="faq-item py-4" data-open="true">
+                                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-semibold text-brand-navy hover:text-brand-blue transition">
+                                            <span>When does electing S-Corp status (Form 2553) make sense for a Michigan LLC?</span>
+                                            <svg class="faq-chevron w-5 h-5 text-brand-amber transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                        </button>
+                                        <div class="faq-answer mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                            Once an LLC consistently generates net profit above a reasonable owner salary (often around $50,000–$70,000+ in net income), electing S-Corp taxation can substantially reduce the 15.3% self-employment tax on remaining business distributions. We run a custom tax savings calculation before filing Form 2553.
+                                        </div>
+                                    </div>
+                                    <div class="faq-item py-4" data-open="false">
+                                        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-semibold text-brand-navy hover:text-brand-blue transition">
+                                            <span>How long does it take to form a Michigan LLC and obtain an EIN?</span>
+                                            <svg class="faq-chevron w-5 h-5 text-brand-amber transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                        </button>
+                                        <div class="faq-answer hidden mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                            Michigan LARA online filings and IRS EIN issuance can typically be completed within 1 to 3 business days (with expedited same-day LARA processing available), allowing you to open a dedicated business checking account right away.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- SHARED TRUST BAR & INLINE CONSULTATION REQUEST SECTION            -->
+        <!-- ================================================================= -->
+        <section class="py-12 bg-slate-900 text-white border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-800">
+                    <div class="flex items-start gap-4 pt-6 md:pt-0 first:pt-0 md:px-4 first:pl-0">
+                        <div class="w-11 h-11 rounded-xl bg-blue-950/90 border border-blue-800/60 text-brand-amber flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-white">Authorized IRS E-File Provider</h3>
+                            <p class="text-slate-400 text-sm mt-1 leading-relaxed">Direct, verified electronic submission for federal and State of Michigan tax filings.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 pt-6 md:pt-0 md:px-6">
+                        <div class="w-11 h-11 rounded-xl bg-blue-950/90 border border-blue-800/60 text-brand-amber flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-white">Bank-Grade Encrypted Portal</h3>
+                            <p class="text-slate-400 text-sm mt-1 leading-relaxed">Strict confidentiality and encrypted document exchange to protect sensitive tax records.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 pt-6 md:pt-0 md:pl-6">
+                        <div class="w-11 h-11 rounded-xl bg-blue-950/90 border border-blue-800/60 text-brand-amber flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-white">Westland &amp; Wayne County Support</h3>
+                            <p class="text-slate-400 text-sm mt-1 leading-relaxed">Accessible in-person consultations in Westland, MI plus flexible virtual appointments.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consultation Request & CTA Banner -->
+        <section id="consult-cta" class="py-16 lg:py-20 bg-gradient-to-br from-brand-blue via-brand-navy to-slate-950 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Left CTA Copy -->
+                    <div class="lg:col-span-6 text-white">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-4">
+                            Free Initial Consultation
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-4">
+                            Let’s Discuss Your Tax &amp; Accounting Goals
+                        </h2>
+                        <p class="text-blue-100 text-base sm:text-lg leading-relaxed mb-6">
+                            Select the service you need and request an appointment at our Westland, MI office or via virtual video call. We will respond within one business day.
+                        </p>
+                        <div class="space-y-3 text-sm text-slate-300">
+                            <p class="flex items-center gap-2.5">
+                                <svg class="w-5 h-5 text-brand-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                <span>Upfront, transparent fee estimates before any work begins</span>
+                            </p>
+                            <p class="flex items-center gap-2.5">
+                                <svg class="w-5 h-5 text-brand-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                                <span>Direct access to experienced tax &amp; bookkeeping professionals</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Quick Consultation Form -->
+                    <div class="lg:col-span-6">
+                        <form id="quick-consult-form" onsubmit="handleConsultSubmit(event)" class="bg-white rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-200/80">
+                            <h3 class="font-display text-xl font-bold text-brand-navy mb-5">Request a Consultation</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label for="consult-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name *</label>
+                                    <input id="consult-name" type="text" required placeholder="Harpreet Singh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                                </div>
+                                <div>
+                                    <label for="consult-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Phone Number *</label>
+                                    <input id="consult-phone" type="tel" required placeholder="(734) 555-0100" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label for="consult-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address *</label>
+                                    <input id="consult-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                                </div>
+                                <div>
+                                    <label for="consult-service" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Service Needed</label>
+                                    <select id="consult-service" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 bg-white focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20">
+                                        <option value="Tax Preparation & Planning">Tax Preparation &amp; Planning</option>
+                                        <option value="Bookkeeping & Payroll Services">Bookkeeping &amp; Payroll Services</option>
+                                        <option value="Accounts Management & Advisory">Accounts Management &amp; Advisory</option>
+                                        <option value="Business Formation & Incorporation">Business Formation &amp; Incorporation</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-5">
+                                <label for="consult-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Brief Details (Optional)</label>
+                                <textarea id="consult-notes" rows="2" placeholder="Tell us about your tax return, business entity, or bookkeeping needs..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-amber hover:bg-brand-amberHover text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition text-sm sm:text-base">
+                                Confirm Consultation Request
+                            </button>
+
+                            <div id="consult-confirmation" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium text-center">
+                                Thank you! Your consultation request has been received. Our Westland office will reach out shortly.
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 3. CONSISTENT MULTI-COLUMN FOOTER MATCHING ABOUT-US.HTML -->
+    <footer class="bg-brand-navy text-slate-400 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                
+                <!-- Brand Summary -->
+                <div>
+                    <a href="index.html" class="inline-flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-brand-blue flex items-center justify-center text-white font-display font-extrabold text-lg">
+                            S
+                        </div>
+                        <span class="font-display font-bold text-lg text-white">Singh Tax &amp; Accounting Service</span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                        Providing accurate, dependable tax preparation, bookkeeping, payroll, accounts management, and business formation for individuals and small businesses in Westland, Michigan.
+                    </p>
+                    <p class="text-xs text-slate-500">
+                        In-person &amp; virtual appointments available Monday – Saturday.
+                    </p>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <h3 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="index.html" class="hover:text-brand-amber transition">Home</a></li>
+                        <li><a href="about-us.html" class="hover:text-brand-amber transition">About Us</a></li>
+                        <li><a href="#services" onclick="switchView('services'); return false;" class="text-brand-amber font-medium">Services Overview</a></li>
+                        <li><a href="index.html#contact" class="hover:text-brand-amber transition">Contact &amp; Booking</a></li>
+                    </ul>
+                </div>
+
+                <!-- Service Sub-Pages -->
+                <div>
+                    <h3 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Our Services</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#tax-preparation" onclick="switchView('tax-preparation'); return false;" class="hover:text-brand-amber transition">Tax Preparation &amp; Planning</a></li>
+                        <li><a href="#bookkeeping-payroll" onclick="switchView('bookkeeping-payroll'); return false;" class="hover:text-brand-amber transition">Bookkeeping &amp; Payroll Services</a></li>
+                        <li><a href="#accounts-management" onclick="switchView('accounts-management'); return false;" class="hover:text-brand-amber transition">Accounts Management &amp; Advisory</a></li>
+                        <li><a href="#business-formation" onclick="switchView('business-formation'); return false;" class="hover:text-brand-amber transition">Business Formation &amp; Incorporation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Westland Office Details -->
+                <div>
+                    <h3 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Westland Office</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-brand-amber mt-1 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                            </svg>
+                            <span>Westland, MI 48185<br>Wayne County, Michigan</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                            </svg>
+                            <a href="tel:7345550192" class="hover:text-white transition">(734) 555-0192</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                            </svg>
+                            <a href="mailto:info@singhtaxservices.com" class="hover:text-white transition">info@singhtaxservices.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Singh Tax &amp; Accounting Service. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="index.html#privacy" class="hover:text-slate-300 transition">Privacy Policy</a>
+                    <a href="index.html#terms" class="hover:text-slate-300 transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Client-Side Router, Mobile Menu, Checklist & FAQ Logic -->
+    <script>
+        const VALID_VIEWS = [
+            'services',
+            'tax-preparation',
+            'bookkeeping-payroll',
+            'accounts-management',
+            'business-formation'
+        ];
+
+        const SERVICE_LABELS = {
+            'services': 'Tax Preparation & Planning',
+            'tax-preparation': 'Tax Preparation & Planning',
+            'bookkeeping-payroll': 'Bookkeeping & Payroll Services',
+            'accounts-management': 'Accounts Management & Advisory',
+            'business-formation': 'Business Formation & Incorporation'
+        };
+
+        const PAGE_TITLES = {
+            'services': 'Services | Singh Tax & Accounting Service — Westland, MI',
+            'tax-preparation': 'Tax Preparation & Planning | Singh Tax & Accounting Service',
+            'bookkeeping-payroll': 'Bookkeeping & Payroll Services | Singh Tax & Accounting Service',
+            'accounts-management': 'Accounts Management & Advisory | Singh Tax & Accounting Service',
+            'business-formation': 'Business Formation & Incorporation | Singh Tax & Accounting Service'
+        };
+
+        function switchView(viewId, updateHash = true) {
+            const targetId = VALID_VIEWS.includes(viewId) ? viewId : 'services';
+
+            // Toggle active view container
+            document.querySelectorAll('.service-view').forEach(el => {
+                el.classList.remove('active');
+            });
+            const activeEl = document.getElementById('view-' + targetId);
+            if (activeEl) {
+                activeEl.classList.add('active');
+            }
+
+            // Update document title
+            document.title = PAGE_TITLES[targetId] || PAGE_TITLES['services'];
+
+            // Pre-select matching service in consultation dropdown
+            const serviceSelect = document.getElementById('consult-service');
+            if (serviceSelect && SERVICE_LABELS[targetId]) {
+                serviceSelect.value = SERVICE_LABELS[targetId];
+            }
+
+            // Highlight active item in desktop dropdown
+            document.querySelectorAll('.nav-sub-item').forEach(link => {
+                if (link.dataset.navView === targetId) {
+                    link.classList.add('bg-blue-50/80');
+                } else {
+                    link.classList.remove('bg-blue-50/80');
+                }
+            });
+
+            if (updateHash && window.location.hash !== '#' + targetId) {
+                history.replaceState(null, '', '#' + targetId);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToConsultation(event, preselectService) {
+            if (event) event.preventDefault();
+            if (preselectService) {
+                const serviceSelect = document.getElementById('consult-service');
+                if (serviceSelect) serviceSelect.value = preselectService;
+            }
+            const ctaEl = document.getElementById('consult-cta');
+            if (ctaEl) {
+                ctaEl.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Mobile Drawer Toggle
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+
+        function closeMobileMenu() {
+            if (!mobileMenu) return;
+            mobileMenu.classList.remove('open');
+            if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+            if (iconOpen) iconOpen.classList.remove('hidden');
+            if (iconClose) iconClose.classList.add('hidden');
+        }
+
+        if (toggleBtn && mobileMenu) {
+            toggleBtn.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('open');
+                toggleBtn.setAttribute('aria-expanded', isOpen);
+                iconOpen.classList.toggle('hidden', isOpen);
+                iconClose.classList.toggle('hidden', !isOpen);
+            });
+        }
+
+        // FAQ Accordion Toggle
+        function toggleFaq(buttonEl) {
+            const item = buttonEl.closest('.faq-item');
+            if (!item) return;
+            const isOpen = item.getAttribute('data-open') === 'true';
+            item.setAttribute('data-open', isOpen ? 'false' : 'true');
+        }
+
+        // Interactive Tax Checklist Counter
+        function updateChecklistCount() {
+            const container = document.getElementById('tax-checklist-items');
+            const badge = document.getElementById('tax-checklist-count');
+            if (!container || !badge) return;
+            const boxes = container.querySelectorAll('input[type="checkbox"]');
+            const checked = container.querySelectorAll('input[type="checkbox"]:checked').length;
+            badge.textContent = `${checked} of ${boxes.length} checked`;
+        }
+
+        // Quick Consultation Form Submission
+        function handleConsultSubmit(event) {
+            event.preventDefault();
+            const confirmBox = document.getElementById('consult-confirmation');
+            const form = document.getElementById('quick-consult-form');
+            if (confirmBox) {
+                confirmBox.classList.remove('hidden');
+                setTimeout(() => {
+                    confirmBox.classList.add('hidden');
+                    if (form) form.reset();
+                }, 4500);
+            }
+        }
+
+        // Initialize based on URL hash (#tax-preparation, #bookkeeping-payroll, etc.)
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialHash = window.location.hash.replace('#', '');
+            if (VALID_VIEWS.includes(initialHash)) {
+                switchView(initialHash, false);
+            }
+        });
+
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (VALID_VIEWS.includes(hash)) {
+                switchView(hash, false);
+            }
+        });
+    </script>
+</body>
+</html>
