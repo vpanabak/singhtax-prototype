@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singh Tax & Accounting Services | Westland, MI</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load FontAwesome for Professional Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0f172a', // deep professional blue
+                            blue: '#1e3a8a', // primary blue
+                            gold: '#ca8a04', // trust/accent gold
+                            light: '#f8fafc' // crisp off-white background
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Mobile menu transitions */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+        }
+        /* Page View transitions */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Active Nav Link Styles */
+        .nav-link.active-link {
+            color: #ca8a04;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-40 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo Area -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="navigate('home')">
+                    <div class="w-10 h-10 bg-brand-blue rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-inner">
+                        S
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-brand-navy leading-tight">Singh Tax</h1>
+                        <p class="text-xs text-gray-500 font-medium tracking-wide uppercase">& Accounting Services</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navigate('home')" class="nav-link active-link text-gray-600 hover:text-brand-blue font-medium transition">Home</button>
+                    <button onclick="navigate('services')" class="nav-link text-gray-600 hover:text-brand-blue font-medium transition">Services</button>
+                    <button onclick="navigate('about')" class="nav-link text-gray-600 hover:text-brand-blue font-medium transition">About Us</button>
+                    <button onclick="navigate('contact')" class="nav-link text-gray-600 hover:text-brand-blue font-medium transition">Contact</button>
+                    <button onclick="navigate('contact')" class="bg-brand-gold hover:bg-yellow-600 text-white px-5 py-2.5 rounded-md font-semibold transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Book Consultation
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-blue focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3 shadow-lg">
+                <button onclick="navigate('home')" class="nav-link-mobile active-link block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50">Home</button>
+                <button onclick="navigate('services')" class="nav-link-mobile block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50">Services</button>
+                <button onclick="navigate('about')" class="nav-link-mobile block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50">About Us</button>
+                <button onclick="navigate('contact')" class="nav-link-mobile block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50">Contact</button>
+                <button onclick="navigate('contact')" class="block w-full text-center px-3 py-2 mt-4 rounded-md text-base font-bold text-white bg-brand-gold hover:bg-yellow-600">Book Consultation</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area (SPA Container) -->
+    <main class="flex-grow">
+        
+        <!-- ==================== HOME VIEW ==================== -->
+        <div id="view-home" class="page-view active">
+            <!-- Alert Banner (Home Only) -->
+            <div class="bg-red-700 text-white text-sm font-medium py-2 px-4 text-center relative shadow-md">
+                <span class="inline-flex items-center gap-2">
+                    <i class="fa-solid fa-clock"></i>
+                    Upcoming IRS Filing Deadline: April 15 - <button onclick="navigate('contact')" class="underline hover:text-red-200 transition">Secure Your Spot Today!</button>
+                </span>
+            </div>
+
+            <!-- Hero Section -->
+            <section class="relative bg-brand-navy overflow-hidden">
+                <div class="absolute inset-0 opacity-10">
+                    <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                        <defs>
+                            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid)" />
+                    </svg>
+                </div>
+                
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-24 lg:py-32 flex flex-col items-center text-center">
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 max-w-4xl leading-tight">
+                        Expert Tax & Accounting Solutions for Your <span class="text-brand-gold">Peace of Mind</span>
+                    </h2>
+                    <p class="text-lg md:text-xl text-gray-300 max-w-2xl mb-10 leading-relaxed">
+                        Serving the Westland community with accurate, secure, and personalized financial services. Let us handle the numbers so you can focus on what matters most.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="navigate('contact')" class="bg-brand-gold hover:bg-yellow-500 text-white px-8 py-4 rounded-lg font-bold text-lg transition shadow-[0_4px_14px_0_rgba(202,138,4,0.39)] hover:shadow-[0_6px_20px_rgba(202,138,4,0.23)] hover:-translate-y-1 transform">
+                            Schedule a Free Consultation
+                        </button>
+                        <button onclick="navigate('services')" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-4 rounded-lg font-bold text-lg transition backdrop-blur-sm">
+                            Explore Services
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Brief Overview -->
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h3 class="text-2xl font-bold text-brand-navy mb-4">Why Choose Singh Tax Services?</h3>
+                    <div class="w-16 h-1 bg-brand-gold mx-auto rounded mb-8"></div>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg leading-relaxed">
+                        We go beyond just filing returns. We are your dedicated financial partners, ensuring year-round compliance, maximizing your deductions, and providing clear, actionable insights into your business's financial health.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==================== SERVICES VIEW ==================== -->
+        <div id="view-services" class="page-view bg-brand-light">
+            <div class="py-16 bg-brand-navy text-white text-center">
+                <h2 class="text-4xl font-bold mb-4">Our Services</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">Comprehensive financial solutions tailored for individuals and small businesses.</p>
+            </div>
+            
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Service Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                    <!-- Tax Preparation -->
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-brand-blue/30 transition duration-300 flex items-start gap-6">
+                        <div class="w-16 h-16 flex-shrink-0 bg-blue-50 text-brand-blue rounded-lg flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-brand-navy mb-3">Tax Preparation</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Accurate and timely tax filing for individuals, LLCs, S-Corps, and C-Corps. We navigate the changing tax codes to ensure you receive the maximum return while remaining fully compliant with state and federal laws.</p>
+                            <ul class="text-sm text-gray-500 space-y-2">
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Individual Returns (1040)</li>
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Business Returns (1120, 1120S, 1065)</li>
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Tax Planning & Strategy</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Bookkeeping -->
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-brand-blue/30 transition duration-300 flex items-start gap-6">
+                        <div class="w-16 h-16 flex-shrink-0 bg-blue-50 text-brand-blue rounded-lg flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-brand-navy mb-3">Bookkeeping</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Meticulous tracking of your daily financial transactions, keeping your business records organized, up-to-date, and audit-ready so you can focus on growing your business.</p>
+                            <ul class="text-sm text-gray-500 space-y-2">
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Monthly Bank Reconciliations</li>
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> General Ledger Maintenance</li>
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Financial Statement Preparation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Accounts Management -->
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-brand-blue/30 transition duration-300 flex items-start gap-6">
+                        <div class="w-16 h-16 flex-shrink-0 bg-blue-50 text-brand-blue rounded-lg flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-brand-navy mb-3">Accounts Management</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Strategic oversight of your accounts payable and receivable, optimizing cash flow and providing clear financial health insights to keep your operations running smoothly.</p>
+                            <ul class="text-sm text-gray-500 space-y-2">
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Invoicing & Receivables</li>
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Bill Pay & Payables</li>
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Cash Flow Analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Payroll Solutions -->
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-brand-blue/30 transition duration-300 flex items-start gap-6">
+                        <div class="w-16 h-16 flex-shrink-0 bg-blue-50 text-brand-blue rounded-lg flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-brand-navy mb-3">Payroll Services</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Seamless payroll processing, tax withholdings, and direct deposits, taking the headache out of paying your employees on time and avoiding IRS penalties.</p>
+                            <ul class="text-sm text-gray-500 space-y-2">
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Direct Deposit Setup</li>
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> Payroll Tax Filings (940/941)</li>
+                                <li><i class="fa-solid fa-check text-brand-gold mr-2"></i> W-2 and 1099 Preparation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==================== ABOUT US VIEW ==================== -->
+        <div id="view-about" class="page-view bg-white">
+            <div class="py-16 bg-brand-navy text-white text-center">
+                <h2 class="text-4xl font-bold mb-4">About Our Firm</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">Committed to integrity, accuracy, and your financial success since our founding.</p>
+            </div>
+
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Firm History -->
+                <div class="mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-3xl font-bold text-brand-navy mb-6">Our History</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Established in Westland, MI, Singh Tax & Accounting Services began with a simple mission: to provide small businesses and hardworking individuals with Wall Street-level financial expertise at local, approachable prices. 
+                        </p>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Over the years, our firm has grown entirely through word-of-mouth referrals. We believe that behind every tax return or financial statement is a person's livelihood, dream, or family. We treat your finances with the same care and precision as we would our own.
+                        </p>
+                        <div class="mt-6 p-4 bg-blue-50 border-l-4 border-brand-blue rounded-r">
+                            <p class="text-brand-navy font-medium italic">"Our core values are transparency, accuracy, and building long-term relationships with our clients."</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg h-80 bg-gray-200">
+                        <img src="https://placehold.co/800x600/e2e8f0/475569?text=Our+Office+Building" alt="Office Building Placeholder" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Team Section -->
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-brand-navy mb-4">Meet Our Experts</h3>
+                    <div class="w-24 h-1 bg-brand-gold mx-auto rounded"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-5xl mx-auto">
+                    <!-- Team Member 1 -->
+                    <div class="text-center group">
+                        <div class="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden shadow-lg border-4 border-white group-hover:border-brand-blue transition duration-300">
+                            <img src="https://placehold.co/400x400/1e3a8a/ffffff?text=Founder" alt="Founder Headshot" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-navy">Mr. Singh, CPA</h4>
+                        <p class="text-brand-gold font-medium mb-3">Founder & Principal</p>
+                        <p class="text-gray-600 text-sm">Certified Public Accountant with over 15 years of experience in corporate structuring and personal tax strategy.</p>
+                    </div>
+
+                    <!-- Team Member 2 -->
+                    <div class="text-center group">
+                        <div class="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden shadow-lg border-4 border-white group-hover:border-brand-blue transition duration-300">
+                            <img src="https://placehold.co/400x400/0f172a/ffffff?text=EA" alt="Tax Specialist Headshot" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-navy">Sarah Jenkins, EA</h4>
+                        <p class="text-brand-gold font-medium mb-3">Enrolled Agent</p>
+                        <p class="text-gray-600 text-sm">Federally licensed tax practitioner specializing in IRS representation and resolving complex tax controversies.</p>
+                    </div>
+                    
+                    <!-- Team Member 3 -->
+                    <div class="text-center group">
+                        <div class="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden shadow-lg border-4 border-white group-hover:border-brand-blue transition duration-300">
+                            <img src="https://placehold.co/400x400/ca8a04/ffffff?text=Bookkeeper" alt="Bookkeeper Headshot" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-navy">David Chen</h4>
+                        <p class="text-brand-gold font-medium mb-3">Senior Bookkeeper</p>
+                        <p class="text-gray-600 text-sm">An expert in QuickBooks and payroll management, ensuring our small business clients run smoothly month-to-month.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==================== CONTACT VIEW ==================== -->
+        <div id="view-contact" class="page-view bg-brand-light">
+            <div class="py-16 bg-brand-navy text-white text-center">
+                <h2 class="text-4xl font-bold mb-4">Contact & Booking</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">Get in touch with us to secure your financial future.</p>
+            </div>
+
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    
+                    <!-- Form and Info -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-navy mb-6">Send Us a Message</h3>
+                        <form onsubmit="event.preventDefault(); showMessage('Message sent successfully! We will contact you soon.');" class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 mb-8">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2" for="name">Full Name</label>
+                                <input class="shadow-sm appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue" id="name" type="text" placeholder="Jane Doe" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2" for="email">Email Address</label>
+                                <input class="shadow-sm appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue" id="email" type="email" placeholder="jane@example.com" required>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-gray-700 text-sm font-bold mb-2" for="message">How can we help?</label>
+                                <textarea class="shadow-sm appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue h-32 resize-none" id="message" placeholder="I need help with..." required></textarea>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <button class="bg-brand-blue hover:bg-blue-800 text-white font-bold py-3 px-6 rounded focus:outline-none focus:shadow-outline w-full transition" type="submit">
+                                    Send Message
+                                </button>
+                            </div>
+                            <div id="form-feedback" class="mt-4 text-green-600 font-medium hidden text-center"></div>
+                        </form>
+
+                        <div class="bg-brand-navy text-white p-8 rounded-xl shadow-sm">
+                            <h3 class="text-xl font-bold mb-4 text-brand-gold">Office Location</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-location-dot mt-1 text-brand-gold"></i>
+                                    <span>1234 Main Street, Suite 100<br>Westland, MI 48185</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-phone text-brand-gold"></i>
+                                    <span>(555) 123-4567</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-envelope text-brand-gold"></i>
+                                    <span>contact@singhtaxservices.com</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Booking Widget and Map -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-navy mb-6">Schedule Instantly</h3>
+                        
+                        <!-- Mock Embed Container -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-2 sm:p-4 mb-8">
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg h-[400px] flex flex-col items-center justify-center text-center p-6 bg-gray-50">
+                                <i class="fa-regular fa-calendar-check text-5xl text-brand-blue/30 mb-4"></i>
+                                <h4 class="text-lg font-bold text-brand-navy mb-2">Calendly Booking Widget</h4>
+                                <p class="text-sm text-gray-500 max-w-sm mb-6">
+                                    [Embed code goes here. Clients can pick a time slot directly.]
+                                </p>
+                                <button class="bg-gray-200 text-gray-600 px-6 py-2 rounded-md font-medium cursor-not-allowed">
+                                    Loading Calendar...
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mock Map -->
+                        <div class="bg-gray-200 rounded-xl overflow-hidden h-[250px] relative shadow-sm border border-gray-100">
+                            <img src="https://placehold.co/800x400/cbd5e1/475569?text=Interactive+Google+Map+Area" alt="Map Placeholder" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 flex items-center justify-center flex-col bg-white/40 backdrop-blur-sm">
+                                <i class="fa-solid fa-map-location-dot text-4xl text-brand-navy mb-2"></i>
+                                <span class="text-brand-navy font-bold bg-white px-3 py-1 rounded-full shadow">Westland, MI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-gray-400 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12">
+            
+            <!-- Brand & About -->
+            <div>
+                <div class="flex items-center gap-3 mb-6 cursor-pointer" onclick="navigate('home')">
+                    <div class="w-8 h-8 bg-brand-blue rounded flex items-center justify-center text-white font-bold shadow-inner">
+                        S
+                    </div>
+                    <h2 class="text-xl font-bold text-white tracking-wide">Singh Tax</h2>
+                </div>
+                <p class="text-sm leading-relaxed mb-6">
+                    Providing expert tax preparation, bookkeeping, and accounting services to individuals and businesses in Westland, MI and surrounding areas.
+                </p>
+                <!-- Social Links Placeholder -->
+                <div class="flex gap-4">
+                    <button class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-blue hover:text-white transition"><i class="fa-brands fa-linkedin-in"></i></button>
+                    <button class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-blue hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></button>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Quick Links</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><button onclick="navigate('home')" class="hover:text-brand-gold transition">Home</button></li>
+                    <li><button onclick="navigate('services')" class="hover:text-brand-gold transition">Our Services</button></li>
+                    <li><button onclick="navigate('about')" class="hover:text-brand-gold transition">About Us</button></li>
+                    <li><button onclick="navigate('contact')" class="hover:text-brand-gold transition">Contact & Booking</button></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Contact Us</h4>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-brand-gold"></i>
+                        <span>1234 Main Street, Suite 100<br>Westland, MI 48185</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-brand-gold"></i>
+                        <span>(555) 123-4567</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-brand-gold"></i>
+                        <span>contact@singhtaxservices.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-sm flex flex-col md:flex-row justify-between items-center text-slate-500">
+            <p>&copy; 2026 Singh Tax & Accounting Services. All rights reserved.</p>
+            <div class="mt-4 md:mt-0 space-x-4">
+                <button class="hover:text-white transition">Privacy Policy</button>
+                <button class="hover:text-white transition">Terms of Service</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Single Page Application Logic -->
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const views = document.querySelectorAll('.page-view');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navLinksMobile = document.querySelectorAll('.nav-link-mobile');
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Navigation Function
+        function navigate(pageId) {
+            // 1. Hide all views
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // 2. Show target view
+            const targetView = document.getElementById('view-' + pageId);
+            if(targetView) {
+                targetView.classList.add('active');
+            }
+
+            // 3. Update active state on desktop nav
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                if(link.textContent.toLowerCase().includes(pageId.replace('-', ' '))) {
+                     link.classList.add('active-link');
+                } else if (pageId === 'home' && link.textContent === 'Home') {
+                     link.classList.add('active-link');
+                } else if (pageId === 'about' && link.textContent === 'About Us') {
+                     link.classList.add('active-link');
+                }
+            });
+
+            // 4. Update active state on mobile nav
+            navLinksMobile.forEach(link => {
+                link.classList.remove('active-link', 'text-brand-gold', 'font-bold');
+                if(link.textContent.toLowerCase().includes(pageId.replace('-', ' '))) {
+                     link.classList.add('active-link', 'text-brand-gold', 'font-bold');
+                } else if (pageId === 'home' && link.textContent === 'Home') {
+                     link.classList.add('active-link', 'text-brand-gold', 'font-bold');
+                } else if (pageId === 'about' && link.textContent === 'About Us') {
+                     link.classList.add('active-link', 'text-brand-gold', 'font-bold');
+                }
+            });
+
+            // 5. Close mobile menu if open
+            mobileMenu.classList.remove('open');
+
+            // 6. Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fake form submission handler
+        function showMessage(msg) {
+            const feedback = document.getElementById('form-feedback');
+            feedback.textContent = msg;
+            feedback.classList.remove('hidden');
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+                document.querySelector('form').reset();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
